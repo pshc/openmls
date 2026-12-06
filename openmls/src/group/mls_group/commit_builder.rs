@@ -480,6 +480,21 @@ impl<'a> CommitBuilder<'a, Initial, &mut MlsGroup> {
         Ok(self)
     }
 
+    /// Reinitializes a predecessor group into this freshly created one ([`Self::reinit`]),
+    /// from the [`crate::group::ReInitInfo`] exported by the predecessor.
+    pub fn reinit_from(
+        self,
+        rand: &impl OpenMlsRand,
+        info: &crate::group::ReInitInfo,
+    ) -> Result<Self, CreateCommitError> {
+        self.reinit(
+            rand,
+            info.old_group_id.clone(),
+            info.old_group_epoch,
+            info.resumption_psk_secret.clone(),
+        )
+    }
+
     /// Adds a proposal to the proposals to be committed. To add multiple
     /// proposals, use [`Self::add_proposals`].
     pub fn add_proposal(mut self, proposal: Proposal) -> Self {
