@@ -523,6 +523,15 @@ pub enum Ciphersuite {
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
     MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384 = 0xF052,
 
+    /// ML-KEM1024 + P-384 | Chacha20Poly1305 | SHA2-384 | ML-DSA44
+    ///
+    /// Private-use code point (RFC 9420 §17.1);
+    /// not part of [draft-ietf-mls-pq-ciphersuites].
+    ///
+    /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    MLS_192_MLKEM1024P384_CHACHA20POLY1305_SHA384_MLDSA44 = 0xF0A4,
+
     /// ML-KEM768 | AES-GCM256 | SHA2-384 | Ed25519
     ///
     /// [draft-ietf-mls-pq-ciphersuites] TBD6 (custom provisional code point, kept from the
@@ -709,6 +718,7 @@ impl Ciphersuite {
             Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256             => (MlKem768P256,   HkdfSha256, Aes128Gcm,        Sha2_256, ECDSA_SECP256R1_SHA256),
             Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256             => (MlKem768P256,   HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP256R1_SHA256),
             Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384            => (MlKem1024P384,  HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP384R1_SHA384),
+            Self::MLS_192_MLKEM1024P384_CHACHA20POLY1305_SHA384_MLDSA44  => (MlKem1024P384,  HkdfSha384, ChaCha20Poly1305, Sha2_384, MLDSA44),
             Self::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519              => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, ED25519),
             Self::MLS_128_MLKEM768_AES256GCM_SHA384_P256                 => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP256R1_SHA256),
             Self::MLS_192_MLKEM1024_AES256GCM_SHA384_P384                => (MlKem1024,      HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP384R1_SHA384),
@@ -740,6 +750,7 @@ impl Ciphersuite {
             0xF050 => Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256,
             0xF051 => Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256,
             0xF052 => Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
+            0xF0A4 => Self::MLS_192_MLKEM1024P384_CHACHA20POLY1305_SHA384_MLDSA44,
             0xF042 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519,
             0x0050 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_P256,
             0x0042 => Self::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
