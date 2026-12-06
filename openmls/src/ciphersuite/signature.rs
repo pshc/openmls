@@ -18,7 +18,7 @@ use super::{LABEL_PREFIX, *};
     TlsSize,
 )]
 pub struct Signature {
-    value: VLBytes,
+    value: VLByteVec,
 }
 
 impl From<Vec<u8>> for Signature {
@@ -39,13 +39,13 @@ impl From<Vec<u8>> for Signature {
 /// ```
 #[derive(Debug, Clone, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize)]
 pub struct SignContent {
-    label: VLBytes,
-    content: VLBytes,
+    label: VLByteVec,
+    content: VLByteVec,
 }
 
 impl SignContent {
     /// Create a new [`SignContent`] from a string label and the content bytes.
-    pub fn new(label: &str, content: VLBytes) -> Self {
+    pub fn new(label: &str, content: VLByteVec) -> Self {
         let label_string = LABEL_PREFIX.to_owned() + label;
         let label = label_string.as_bytes().into();
         Self { label, content }
@@ -67,7 +67,7 @@ impl SignContent {
     TlsSize,
 )]
 pub struct SignaturePublicKey {
-    pub(in crate::ciphersuite) value: VLBytes,
+    pub(in crate::ciphersuite) value: VLByteVec,
 }
 
 impl From<Vec<u8>> for SignaturePublicKey {
@@ -117,7 +117,7 @@ impl From<OpenMlsSignaturePublicKey> for SignaturePublicKey {
 #[derive(Eq, PartialEq, Hash, Debug, Clone, Serialize, Deserialize)]
 pub struct OpenMlsSignaturePublicKey {
     signature_scheme: SignatureScheme,
-    pub(in crate::ciphersuite) value: VLBytes,
+    pub(in crate::ciphersuite) value: VLByteVec,
 }
 
 #[cfg(any(test, feature = "test-utils"))]
@@ -146,7 +146,7 @@ impl<T> SignedStruct<T> for Signature {
 
 impl OpenMlsSignaturePublicKey {
     /// Create a new signature public key from raw key bytes.
-    pub fn new(value: VLBytes, signature_scheme: SignatureScheme) -> Result<Self, CryptoError> {
+    pub fn new(value: VLByteVec, signature_scheme: SignatureScheme) -> Result<Self, CryptoError> {
         Ok(Self {
             value,
             signature_scheme,

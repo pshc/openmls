@@ -30,7 +30,7 @@ use openmls_traits::{crypto::OpenMlsCrypto, types::CryptoError};
 use serde::{Deserialize, Serialize};
 use tls_codec::{
     Serialize as TlsSerializeTrait, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize,
-    VLByteSlice, VLBytes,
+    VLByteSlice, VLByteVec,
 };
 
 use super::Ciphersuite;
@@ -54,7 +54,7 @@ const PROPOSAL_REF_LABEL: &[u8; 26] = b"MLS 1.0 Proposal Reference";
     TlsSize,
 )]
 pub struct HashReference {
-    value: VLBytes,
+    value: VLByteVec,
 }
 
 /// A reference to a key package.
@@ -68,7 +68,7 @@ pub type ProposalRef = HashReference;
 #[derive(TlsSerialize, TlsSize)]
 struct HashReferenceInput<'a> {
     label: VLByteSlice<'a>,
-    value: VLBytes,
+    value: VLByteVec,
 }
 
 /// Compute a new [`ProposalRef`] value for a `value`.
@@ -99,14 +99,14 @@ impl HashReference {
     ) -> Result<Self, CryptoError> {
         let input = HashReferenceInput {
             label: VLByteSlice(label),
-            value: VLBytes::new(value.to_vec()),
+            value: VLByteVec::new(value.to_vec()),
         };
         let payload = input
             .tls_serialize_detached()
             .map_err(|_| CryptoError::TlsSerializationError)?;
         let value = crypto.hash(ciphersuite.hash_algorithm(), &payload)?;
         Ok(Self {
-            value: VLBytes::new(value),
+            value: VLByteVec::new(value),
         })
     }
 
@@ -118,7 +118,7 @@ impl HashReference {
     #[cfg(any(feature = "test-utils", test))]
     pub fn from_slice(slice: &[u8]) -> Self {
         Self {
-            value: VLBytes::from(slice),
+            value: VLByteVec::from(slice),
         }
     }
 }

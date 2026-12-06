@@ -30,7 +30,7 @@ use openmls_traits::signatures::Signer;
 use serde::{Deserialize, Serialize};
 use tls_codec::{
     Deserialize as TlsDeserializeTrait, DeserializeBytes, Error, Serialize as TlsSerializeTrait,
-    Size, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes,
+    Size, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec,
 };
 
 #[cfg(test)]
@@ -240,7 +240,7 @@ pub struct Certificate {
 )]
 pub struct Credential {
     credential_type: CredentialType,
-    serialized_credential_content: VLBytes,
+    serialized_credential_content: VLByteVec,
 }
 
 impl Credential {
@@ -286,7 +286,7 @@ impl Credential {
 /// `openmls_basic_credential` crate.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct BasicCredential {
-    identity: VLBytes,
+    identity: VLByteVec,
 }
 
 impl BasicCredential {

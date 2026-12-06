@@ -1,7 +1,7 @@
 use crate::component::{ComponentData, ComponentId};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
-use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 #[derive(thiserror::Error, Debug)]
 enum BuildAppDataDictionaryError {
@@ -63,7 +63,7 @@ impl AppDataDictionary {
 
     /// Insert an entry into the dictionary. If an entry for this [`ComponentId`] already exists,
     /// replace the old entry and return it.
-    pub fn insert(&mut self, component_id: ComponentId, data: Vec<u8>) -> Option<VLBytes> {
+    pub fn insert(&mut self, component_id: ComponentId, data: Vec<u8>) -> Option<VLByteVec> {
         self.component_data
             .insert(
                 component_id,
@@ -79,7 +79,7 @@ impl AppDataDictionary {
 
     /// Remove an entry from the dictionary by [`ComponentId`]. If this entry exists,
     /// return it.
-    pub fn remove(&mut self, component_id: &ComponentId) -> Option<VLBytes> {
+    pub fn remove(&mut self, component_id: &ComponentId) -> Option<VLByteVec> {
         self.component_data
             .remove(component_id)
             .map(|component_data| component_data.into_data())

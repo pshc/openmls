@@ -1,6 +1,12 @@
 use std::fmt::{Debug, Formatter};
 
-use tls_codec::SecretVLBytes;
+use tls_codec::{SecretVLByteVec, SecretVLBytes};
+
+/// Copies a secret from the crypto provider into the type `Secret` stores, which serde writes as one byte string
+/// rather than a sequence of numbers. The provider's copy is zeroized when it drops.
+fn compact(secret: SecretVLBytes) -> SecretVLByteVec {
+    secret.as_slice().into()
+}
 
 use super::{kdf_label::KdfLabel, *};
 
@@ -12,7 +18,7 @@ use super::{kdf_label::KdfLabel, *};
 ///       Please update as well when changing this struct.
 #[derive(Clone, Serialize, Deserialize, Eq)]
 pub(crate) struct Secret {
-    pub(in crate::ciphersuite) value: SecretVLBytes,
+    pub(in crate::ciphersuite) value: SecretVLByteVec,
 }
 
 impl Debug for Secret {
@@ -85,11 +91,11 @@ impl Secret {
         log_crypto!(trace, "  ikm:  {:x?}", ikm.value);
 
         Ok(Self {
-            value: crypto.hkdf_extract(
+            value: compact(crypto.hkdf_extract(
                 ciphersuite.hash_algorithm(),
                 self.value.as_slice(),
                 ikm.value.as_slice(),
-            )?,
+            )?),
         })
     }
 
@@ -106,11 +112,11 @@ impl Secret {
         log_crypto!(trace, "  message:  {:x?}", message_tbh.value);
 
         Ok(Self {
-            value: crypto.hmac(
+            value: compact(crypto.hmac(
                 ciphersuite.hash_algorithm(),
                 self.value.as_slice(),
                 message_tbh.as_slice(),
-            )?,
+            )?),
         })
     }
 
@@ -133,7 +139,7 @@ impl Secret {
         if key.as_slice().is_empty() {
             return Err(CryptoError::InvalidLength);
         }
-        Ok(Self { value: key })
+        Ok(Self { value: compact(key) })
     }
 
     /// Expand a `Secret` to a new `Secret` of length `length` including a

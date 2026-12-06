@@ -16,8 +16,8 @@ use super::*;
 #[derive(Debug, TlsSerialize, TlsSize)]
 pub(in crate::ciphersuite) struct KdfLabel {
     length: u16,
-    label: VLBytes,
-    context: VLBytes,
+    label: VLByteVec,
+    context: VLByteVec,
 }
 
 impl KdfLabel {

@@ -19,7 +19,7 @@ pub struct FrankenCommit {
 pub enum FrankenProposalOrRef {
     #[tls_codec(discriminant = 1)]
     Proposal(FrankenProposal),
-    Reference(VLBytes),
+    Reference(VLByteVec),
 }
 
 #[derive(
@@ -34,7 +34,7 @@ pub struct FrankenUpdatePathIn {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenUpdatePathNode {
-    pub public_key: VLBytes,
+    pub public_key: VLByteVec,
     pub encrypted_path_secrets: Vec<FrankenHpkeCiphertext>,
 }
 
@@ -42,8 +42,8 @@ pub struct FrankenUpdatePathNode {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenHpkeCiphertext {
-    pub kem_output: VLBytes,
-    pub ciphertext: VLBytes,
+    pub kem_output: VLByteVec,
+    pub ciphertext: VLByteVec,
 }
 
 impl From<FrankenHpkeCiphertext> for HpkeCiphertext {

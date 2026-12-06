@@ -1,6 +1,6 @@
 //! Integration tests for Safe AAD framing.
 
-use tls_codec::{Deserialize as _, Serialize as _, VLBytes};
+use tls_codec::{Deserialize as _, Serialize as _, VLByteVec};
 
 use crate::{
     component::{ComponentId, ComponentType, ComponentsList},
@@ -346,7 +346,7 @@ fn safe_aad_rejects_malformed_inbound() {
         panic!("expected public message");
     };
 
-    content.authenticated_data = VLBytes::from(vec![0x06, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00]);
+    content.authenticated_data = VLByteVec::from(vec![0x06, 0x00, 0x01, 0x00, 0x00, 0x01, 0x00]);
 
     let group_context = alice_group.export_group_context().clone();
     let secrets = alice_group.message_secrets();

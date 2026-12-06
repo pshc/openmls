@@ -16,7 +16,7 @@ use openmls::treesync::RatchetTreeIn;
 use tls_codec::{Deserialize, DeserializeBytes};
 
 /// Append a QUIC-style variable-length integer as used by tls_codec 0.5 for
-/// `Vec` and `VLBytes` length prefixes. MLS caps lengths at 30 bits.
+/// `Vec` and `VLByteVec` length prefixes. MLS caps lengths at 30 bits.
 fn push_varint(len: usize, out: &mut Vec<u8>) {
     if len <= 0x3f {
         out.push(len as u8);
@@ -35,15 +35,15 @@ fn push_varint(len: usize, out: &mut Vec<u8>) {
 /// no signature or lifetime validation.
 fn leaf_bytes(extensions_content: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(32 + extensions_content.len());
-    out.push(0x00); // encryption_key: empty VLBytes
-    out.push(0x00); // signature_key: empty VLBytes
+    out.push(0x00); // encryption_key: empty VLByteVec
+    out.push(0x00); // signature_key: empty VLByteVec
     out.extend_from_slice(&[0x00, 0x01, 0x00]); // credential: Basic, empty content
     out.extend_from_slice(&[0x00; 5]); // capabilities: five empty vectors
     out.push(0x01); // leaf_node_source: KeyPackage
     out.extend_from_slice(&[0u8; 16]); // Lifetime: not_before, not_after
     push_varint(extensions_content.len(), &mut out);
     out.extend_from_slice(extensions_content);
-    out.push(0x00); // signature: empty VLBytes
+    out.push(0x00); // signature: empty VLByteVec
     out
 }
 

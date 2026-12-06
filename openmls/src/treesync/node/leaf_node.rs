@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use tls_codec::{
     Serialize as TlsSerializeTrait, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize,
-    VLBytes,
+    VLByteVec,
 };
 
 use super::encryption_keys::{EncryptionKey, EncryptionKeyPair};
@@ -952,7 +952,7 @@ pub enum LeafNodeSource {
     Commit(ParentHash),
 }
 
-pub type ParentHash = VLBytes;
+pub type ParentHash = VLByteVec;
 
 /// To-be-signed leaf node.
 ///

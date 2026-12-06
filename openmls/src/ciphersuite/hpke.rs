@@ -39,7 +39,7 @@ use openmls_traits::{
     types::{Ciphersuite, CryptoError, HpkeCiphertext},
 };
 use thiserror::Error;
-use tls_codec::{Serialize, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{Serialize, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 use super::LABEL_PREFIX;
 
@@ -79,14 +79,14 @@ impl From<CryptoError> for Error {
 #[derive(Debug, Clone, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize)]
 pub struct EncryptContext {
     /// Prefixed with LABEL_PREFIX
-    label: VLBytes,
-    context: VLBytes,
+    label: VLByteVec,
+    context: VLByteVec,
 }
 
 impl EncryptContext {
     /// Create a new [`EncryptContext`] from a string label and the content bytes.
     /// Ensures that the prefix LABEL_PREFIX is prepended to the label.
-    pub(crate) fn new(label: &str, context: VLBytes) -> Self {
+    pub(crate) fn new(label: &str, context: VLByteVec) -> Self {
         let label_string = LABEL_PREFIX.to_owned() + label;
         let label = label_string.as_bytes().into();
         Self { label, context }
@@ -95,7 +95,7 @@ impl EncryptContext {
     #[cfg(feature = "extensions-draft")]
     pub(crate) fn new_from_component_operation_label(
         label: ComponentOperationLabel,
-        context: VLBytes,
+        context: VLByteVec,
     ) -> Result<Self, Error> {
         let serialized_label = label.tls_serialize_detached()?;
 

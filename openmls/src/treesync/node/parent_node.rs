@@ -7,7 +7,7 @@ use openmls_traits::types::{Ciphersuite, HpkeCiphertext};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use thiserror::*;
-use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 use super::encryption_keys::{EncryptionKey, EncryptionKeyPair};
 use crate::{
@@ -36,7 +36,7 @@ use crate::{
 )]
 pub struct ParentNode {
     pub(super) encryption_key: EncryptionKey,
-    pub(super) parent_hash: VLBytes,
+    pub(super) parent_hash: VLByteVec,
     pub(super) unmerged_leaves: UnmergedLeaves,
 }
 

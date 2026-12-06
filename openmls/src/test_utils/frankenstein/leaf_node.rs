@@ -23,7 +23,7 @@ use crate::{
 )]
 pub struct FrankenLeafNode {
     pub payload: FrankenLeafNodePayload,
-    pub signature: VLBytes,
+    pub signature: VLByteVec,
 }
 
 impl FrankenLeafNode {
@@ -104,8 +104,8 @@ impl From<FrankenLeafNode> for LeafNodeIn {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenLeafNodePayload {
-    pub encryption_key: VLBytes,
-    pub signature_key: VLBytes,
+    pub encryption_key: VLByteVec,
+    pub signature_key: VLByteVec,
     pub credential: FrankenCredential,
     pub capabilities: FrankenCapabilities,
     pub leaf_node_source: FrankenLeafNodeSource,
@@ -116,7 +116,7 @@ pub struct FrankenLeafNodePayload {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenTreePosition {
-    pub group_id: VLBytes,
+    pub group_id: VLByteVec,
     pub leaf_index: u32,
 }
 
@@ -241,5 +241,5 @@ pub enum FrankenLeafNodeSource {
     #[tls_codec(discriminant = 1)]
     KeyPackage(FrankenLifetime),
     Update,
-    Commit(VLBytes),
+    Commit(VLByteVec),
 }

@@ -23,7 +23,7 @@ use openmls_traits::{
 use serde::{Deserialize, Serialize};
 use tls_codec::{
     DeserializeBytes, Serialize as TlsSerializeTrait, Size, TlsDeserialize, TlsDeserializeBytes,
-    TlsSerialize, TlsSize, VLByteSlice, VLBytes,
+    TlsSerialize, TlsSize, VLByteSlice, VLByteVec,
 };
 
 use crate::{
@@ -66,9 +66,9 @@ pub struct TargetedMessage {
     pub(crate) group_id: GroupId,
     pub(crate) epoch: GroupEpoch,
     pub(crate) recipient_leaf_index: u32,
-    pub(crate) authenticated_data: VLBytes,
-    pub(crate) encrypted_sender_auth_data: VLBytes,
-    pub(crate) ciphertext: VLBytes,
+    pub(crate) authenticated_data: VLByteVec,
+    pub(crate) encrypted_sender_auth_data: VLByteVec,
+    pub(crate) ciphertext: VLByteVec,
 }
 
 impl TargetedMessage {
@@ -99,9 +99,9 @@ pub struct TargetedMessageIn {
     pub(crate) group_id: GroupId,
     pub(crate) epoch: GroupEpoch,
     pub(crate) recipient_leaf_index: u32,
-    pub(crate) authenticated_data: VLBytes,
-    pub(crate) encrypted_sender_auth_data: VLBytes,
-    pub(crate) ciphertext: VLBytes,
+    pub(crate) authenticated_data: VLByteVec,
+    pub(crate) encrypted_sender_auth_data: VLByteVec,
+    pub(crate) ciphertext: VLByteVec,
 }
 
 impl TargetedMessageIn {
@@ -163,7 +163,7 @@ impl From<TargetedMessage> for TargetedMessageIn {
 /// ```
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub(crate) struct TargetedMessageContent {
-    application_data: VLBytes,
+    application_data: VLByteVec,
     padding_length: usize,
 }
 
@@ -179,7 +179,7 @@ impl TargetedMessageContent {
         self.application_data.as_slice()
     }
 
-    /// Serialize to bytes: VLBytes application_data followed by raw zero
+    /// Serialize to bytes: VLByteVec application_data followed by raw zero
     /// padding (no length prefix on the padding).
     fn serialize_detached(&self) -> Result<Vec<u8>, tls_codec::Error> {
         use std::io::Write;
@@ -204,10 +204,10 @@ impl TargetedMessageContent {
         Ok(buffer)
     }
 
-    /// Deserialize: read VLBytes application_data, treat remaining bytes as
+    /// Deserialize: read VLByteVec application_data, treat remaining bytes as
     /// raw padding, and validate all padding bytes are zero.
     fn deserialize_detached(bytes: &[u8]) -> Result<Self, tls_codec::Error> {
-        let (application_data, rest) = VLBytes::tls_deserialize_bytes(bytes)?;
+        let (application_data, rest) = VLByteVec::tls_deserialize_bytes(bytes)?;
         if !rest.iter().all(|&b| b == 0x00) {
             return Err(tls_codec::Error::DecodingError(
                 "Non-zero padding in TargetedMessageContent".into(),
@@ -233,7 +233,7 @@ impl TargetedMessageContent {
 struct TargetedMessageSenderAuthData {
     sender_leaf_index: u32,
     signature: Signature,
-    kem_output: VLBytes,
+    kem_output: VLByteVec,
 }
 
 /// AAD for encrypting sender authentication data.

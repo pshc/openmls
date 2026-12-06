@@ -918,7 +918,7 @@ impl Extensions<AnyObject> {
 #[cfg(test)]
 mod test {
     use itertools::Itertools;
-    use tls_codec::{Deserialize, Serialize, VLBytes};
+    use tls_codec::{Deserialize, Serialize, VLByteVec};
 
     use crate::{ciphersuite::HpkePublicKey, extensions::*};
 
@@ -1064,7 +1064,7 @@ mod test {
                 let test = {
                     let mut buf = extension_type.to_be_bytes().to_vec();
                     buf.append(
-                        &mut VLBytes::new(extension_data.clone())
+                        &mut VLByteVec::new(extension_data.clone())
                             .tls_serialize_detached()
                             .unwrap(),
                     );

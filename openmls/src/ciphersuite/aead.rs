@@ -1,4 +1,4 @@
-use tls_codec::SecretVLBytes;
+use tls_codec::SecretVLByteVec;
 
 use super::*;
 
@@ -11,7 +11,7 @@ pub(crate) const NONCE_BYTES: usize = 12;
 #[cfg_attr(feature = "crypto-debug", derive(Debug))]
 pub struct AeadKey {
     aead_mode: AeadType,
-    value: SecretVLBytes,
+    value: SecretVLByteVec,
 }
 
 #[cfg(not(feature = "crypto-debug"))]
@@ -145,7 +145,7 @@ impl AeadNonce {
 pub(crate) fn aead_key_gen(
     alg: openmls_traits::types::AeadType,
     rng: &impl OpenMlsRand,
-) -> SecretVLBytes {
+) -> SecretVLByteVec {
     match alg {
         openmls_traits::types::AeadType::Aes128Gcm => rng
             .random_vec(16)

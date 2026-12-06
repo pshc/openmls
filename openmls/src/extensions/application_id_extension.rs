@@ -1,4 +1,4 @@
-use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 use super::{Deserialize, Serialize};
 
@@ -19,7 +19,7 @@ use super::{Deserialize, Serialize};
     TlsSize,
 )]
 pub struct ApplicationIdExtension {
-    key_id: VLBytes,
+    key_id: VLByteVec,
 }
 
 impl ApplicationIdExtension {

@@ -22,7 +22,7 @@ use openmls_traits::{crypto::OpenMlsCrypto, types::Ciphersuite};
 use serde::{Deserialize, Serialize};
 use tls_codec::{
     Deserialize as TlsDeserializeTrait, Serialize as TlsSerializeTrait, Size, TlsDeserialize,
-    TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes,
+    TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec,
 };
 
 /// ```c
@@ -51,7 +51,7 @@ pub(crate) struct FramedContentIn {
     pub(super) group_id: GroupId,
     pub(super) epoch: GroupEpoch,
     pub(super) sender: Sender,
-    pub(super) authenticated_data: VLBytes,
+    pub(super) authenticated_data: VLByteVec,
     pub(super) body: FramedContentBodyIn,
 }
 
@@ -116,7 +116,7 @@ impl From<AuthenticatedContentIn> for FramedContentIn {
 #[repr(u8)]
 pub(crate) enum FramedContentBodyIn {
     #[tls_codec(discriminant = 1)]
-    Application(VLBytes),
+    Application(VLByteVec),
     #[tls_codec(discriminant = 2)]
     Proposal(ProposalIn),
     #[tls_codec(discriminant = 3)]
@@ -139,7 +139,7 @@ impl FramedContentBodyIn {
     ) -> Result<Self, tls_codec::Error> {
         Ok(match content_type {
             ContentType::Application => {
-                FramedContentBodyIn::Application(VLBytes::tls_deserialize(bytes)?)
+                FramedContentBodyIn::Application(VLByteVec::tls_deserialize(bytes)?)
             }
             ContentType::Proposal => {
                 FramedContentBodyIn::Proposal(ProposalIn::tls_deserialize(bytes)?)

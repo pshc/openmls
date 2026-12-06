@@ -75,7 +75,7 @@ use self::{proposals::*, proposals_in::ProposalOrRefIn};
 pub struct Welcome {
     cipher_suite: Ciphersuite,
     secrets: Vec<EncryptedGroupSecrets>,
-    encrypted_group_info: VLBytes,
+    encrypted_group_info: VLByteVec,
 }
 
 impl Welcome {

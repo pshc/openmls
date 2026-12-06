@@ -4,7 +4,7 @@ use std::borrow::Borrow;
 
 use openmls_traits::{random::OpenMlsRand, storage::StorageProvider as StorageProviderTrait};
 use serde::{Deserialize, Serialize};
-use tls_codec::{Serialize as TlsSerializeTrait, VLBytes};
+use tls_codec::{Serialize as TlsSerializeTrait, VLByteVec};
 
 use super::*;
 #[cfg(feature = "extensions-draft")]
@@ -74,7 +74,7 @@ pub enum ResumptionPskUsage {
     TlsSize,
 )]
 pub struct ExternalPsk {
-    psk_id: VLBytes,
+    psk_id: VLByteVec,
 }
 
 impl ExternalPsk {
@@ -167,13 +167,13 @@ impl ResumptionPsk {
 )]
 pub struct ApplicationPsk {
     pub(crate) component_id: ComponentId,
-    pub(crate) psk_id: VLBytes,
+    pub(crate) psk_id: VLByteVec,
 }
 
 #[cfg(feature = "extensions-draft")]
 impl ApplicationPsk {
     /// Create a new `ApplicationPsk`
-    pub fn new(component_id: ComponentId, psk_id: VLBytes) -> Self {
+    pub fn new(component_id: ComponentId, psk_id: VLByteVec) -> Self {
         Self {
             component_id,
             psk_id,
@@ -280,7 +280,7 @@ pub enum PskType {
 )]
 pub struct PreSharedKeyId {
     pub(crate) psk: Psk,
-    pub(crate) psk_nonce: VLBytes,
+    pub(crate) psk_nonce: VLByteVec,
 }
 
 impl PreSharedKeyId {

@@ -145,7 +145,7 @@ impl Deserialize for FrankenProposal {
                 FrankenAppDataUpdateProposal::tls_deserialize(bytes)?,
             ),
             FrankenProposalType::Custom(_) => {
-                let payload = VLBytes::tls_deserialize(bytes)?;
+                let payload = VLByteVec::tls_deserialize(bytes)?;
                 let custom_proposal = FrankenCustomProposal {
                     proposal_type: proposal_type.into(),
                     payload,
@@ -253,7 +253,7 @@ impl Deserialize for FrankenExtension {
     fn tls_deserialize<R: Read>(bytes: &mut R) -> Result<Self, tls_codec::Error> {
         // Read the extension type and extension data.
         let extension_type = FrankenExtensionType::tls_deserialize(bytes)?;
-        let extension_data = VLBytes::tls_deserialize(bytes)?;
+        let extension_data = VLByteVec::tls_deserialize(bytes)?;
 
         // Now deserialize the extension itself from the extension data.
         let mut extension_data = extension_data.as_slice();

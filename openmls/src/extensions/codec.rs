@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 
-use tls_codec::{Deserialize, DeserializeBytes, Serialize, Size, VLBytes};
+use tls_codec::{Deserialize, DeserializeBytes, Serialize, Size, VLByteVec};
 
 use crate::extensions::{Extension, ExtensionType, UnknownExtension};
 
@@ -100,7 +100,7 @@ impl Deserialize for Extension {
     fn tls_deserialize<R: Read>(bytes: &mut R) -> Result<Self, tls_codec::Error> {
         // Read the extension type and extension data.
         let extension_type = ExtensionType::tls_deserialize(bytes)?;
-        let extension_data = VLBytes::tls_deserialize(bytes)?;
+        let extension_data = VLByteVec::tls_deserialize(bytes)?;
 
         // Now deserialize the extension itself from the extension data.
         let extension_data = extension_data.as_slice();
@@ -162,7 +162,7 @@ mod tests {
 
     fn serialize_extension(extension_type: ExtensionType, payload: Vec<u8>) -> Vec<u8> {
         let mut serialized = extension_type.tls_serialize_detached().unwrap();
-        serialized.extend(VLBytes::from(payload).tls_serialize_detached().unwrap());
+        serialized.extend(VLByteVec::from(payload).tls_serialize_detached().unwrap());
         serialized
     }
 

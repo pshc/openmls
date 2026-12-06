@@ -23,7 +23,7 @@ use std::io::Read;
 use tls_codec::{
     Deserialize as TlsDeserializeTrait, DeserializeBytes as TlsDeserializeBytesTrait,
     Serialize as TlsSerializeTrait, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize,
-    VLBytes,
+    VLByteVec,
 };
 
 use crate::component::ComponentId;
@@ -64,7 +64,7 @@ pub enum SafeAadError {
 )]
 pub struct SafeAadItem {
     component_id: ComponentId,
-    aad_item_data: VLBytes,
+    aad_item_data: VLByteVec,
 }
 
 impl SafeAadItem {

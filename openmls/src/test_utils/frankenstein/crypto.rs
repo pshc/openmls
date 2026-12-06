@@ -6,7 +6,7 @@ use openmls_traits::{
     OpenMlsProvider,
 };
 use thiserror::Error;
-use tls_codec::{Deserialize, Serialize, SerializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{Deserialize, Serialize, SerializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 use crate::{
     ciphersuite::{hash_ref::HashReference, hpke, AeadKey, AeadNonce, Mac, Secret},
@@ -37,7 +37,7 @@ pub fn compute_membership_tag(
     ciphersuite: Ciphersuite,
     membership_key: &[u8],
     auth_content_tbm: &FrankenAuthenticatedContentTbm,
-) -> VLBytes {
+) -> VLByteVec {
     let serialized_auth_content_tbm = &auth_content_tbm.tls_serialize_detached().unwrap();
     crypto
         .hmac(

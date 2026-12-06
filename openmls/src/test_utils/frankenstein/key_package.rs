@@ -23,7 +23,7 @@ use crate::{
 )]
 pub struct FrankenKeyPackage {
     pub payload: FrankenKeyPackageTbs,
-    pub signature: VLBytes,
+    pub signature: VLByteVec,
 }
 
 impl FrankenKeyPackage {
@@ -123,7 +123,7 @@ impl From<FrankenKeyPackage> for KeyPackageIn {
 pub struct FrankenKeyPackageTbs {
     pub protocol_version: u16,
     pub ciphersuite: u16,
-    pub init_key: VLBytes,
+    pub init_key: VLByteVec,
     pub leaf_node: FrankenLeafNode,
     pub extensions: Vec<FrankenExtension>,
 }

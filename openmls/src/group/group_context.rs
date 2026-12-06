@@ -47,8 +47,8 @@ pub struct GroupContext {
     ciphersuite: Ciphersuite,
     group_id: GroupId,
     epoch: GroupEpoch,
-    tree_hash: VLBytes,
-    confirmed_transcript_hash: VLBytes,
+    tree_hash: VLByteVec,
+    confirmed_transcript_hash: VLByteVec,
     extensions: Extensions<Self>,
 }
 

@@ -16,7 +16,7 @@
 //!
 //! The two trait versions' crypto types are structurally identical but nominally
 //! distinct: they come from different `openmls_traits` crate versions, and the
-//! `tls_codec` types they wrap (`VLBytes`, `SecretVLBytes`) come from different,
+//! `tls_codec` types they wrap (`VLByteVec` here, `VLBytes` in the previous line, and `SecretVLBytes`) come from different,
 //! semver-incompatible `tls_codec` versions (the current line uses 0.5, the
 //! previous line 0.4). So every value crossing the boundary is converted, via the
 //! free `*_to_current` / `*_to_compat` helpers.
@@ -175,7 +175,7 @@ fn hpke_config_to_current(c: compat::HpkeConfig) -> Result<cur::HpkeConfig, comp
 
 /// Rewrap a previous-version HPKE ciphertext as the current struct.
 ///
-/// XXX: The `VLBytes` fields come from different `tls_codec` versions (current 0.5
+/// XXX: The byte-vector fields come from different `tls_codec` versions (current 0.5
 /// vs previous 0.4), so they are bridged through their bytes (`as_slice()` + `.into()`)
 /// for conversion between the two types.
 fn ciphertext_to_current(c: &compat::HpkeCiphertext) -> cur::HpkeCiphertext {

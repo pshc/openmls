@@ -6,8 +6,8 @@ use std::ops::Deref;
 
 use serde::{Deserialize, Serialize};
 use tls_codec::{
-    SecretVLBytes, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSerializeBytes, TlsSize,
-    VLBytes,
+    SecretVLBytes, SecretVLByteVec, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSerializeBytes, TlsSize,
+    VLByteVec,
 };
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Serialize, Deserialize)]
@@ -287,8 +287,8 @@ pub enum HpkeAeadType {
     TlsSize,
 )]
 pub struct HpkeCiphertext {
-    pub kem_output: VLBytes,
-    pub ciphertext: VLBytes,
+    pub kem_output: VLByteVec,
+    pub ciphertext: VLByteVec,
 }
 
 /// A simple type for HPKE private keys.
@@ -303,7 +303,7 @@ pub struct HpkeCiphertext {
 )]
 #[cfg_attr(feature = "test-utils", derive(PartialEq, Eq))]
 #[serde(transparent)]
-pub struct HpkePrivateKey(SecretVLBytes);
+pub struct HpkePrivateKey(SecretVLByteVec);
 
 impl std::fmt::Debug for HpkePrivateKey {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

@@ -28,7 +28,7 @@ pub enum AppDataUpdateOperationType {
 pub enum AppDataUpdateOperation {
     /// Update operation, containing update data
     #[tls_codec(discriminant = 1)]
-    Update(VLBytes) = 1,
+    Update(VLByteVec) = 1,
     /// Remove operation
     #[tls_codec(discriminant = 2)]
     Remove = 2,
@@ -75,7 +75,7 @@ pub struct AppDataUpdateProposal {
 
 impl AppDataUpdateProposal {
     /// Create a new AppDataUpdateProposal containing an Update operation.
-    pub fn update(component_id: ComponentId, data: impl Into<VLBytes>) -> Self {
+    pub fn update(component_id: ComponentId, data: impl Into<VLByteVec>) -> Self {
         Self::new(component_id, AppDataUpdateOperation::Update(data.into()))
     }
     /// Create a new AppDataUpdateProposal containing a Remove operation.

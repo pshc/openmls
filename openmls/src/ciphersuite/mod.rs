@@ -3,7 +3,7 @@
 //! This module defines the API for interacting with MLS ciphersuites. For
 //! implementation details, refer to `codec.rs` and `ciphersuites.rs`.
 
-use ::tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use ::tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 use openmls_traits::{
     crypto::OpenMlsCrypto,
     random::OpenMlsRand,
@@ -44,8 +44,8 @@ mod tests_and_kats;
 
 const LABEL_PREFIX: &str = "MLS 1.0 ";
 
-/// A simple type for HPKE public keys using [`VLBytes`] for (de)serializing.
-pub type HpkePublicKey = VLBytes;
+/// A simple type for HPKE public keys using [`VLByteVec`] for (de)serializing.
+pub type HpkePublicKey = VLByteVec;
 pub use openmls_traits::types::HpkePrivateKey;
 
 /// Compare two byte slices in a way that's hopefully not optimised out by the

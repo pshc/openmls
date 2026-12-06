@@ -37,7 +37,7 @@ use openmls::{
 use openmls_basic_credential::SignatureKeyPair;
 use openmls_rust_crypto::OpenMlsRustCrypto;
 use openmls_traits::{random::OpenMlsRand, types::Ciphersuite, OpenMlsProvider};
-use tls_codec::{Deserialize, Serialize, VLBytes};
+use tls_codec::{Deserialize, Serialize, VLByteVec};
 use tonic::{async_trait, transport::Server, Code, Request, Response, Status};
 use tracing::{debug, error, info, instrument, trace, Span};
 use tracing_subscriber::EnvFilter;
@@ -338,7 +338,7 @@ fn group_context_extensions_from_proto(
             (ext.extension_type as u16)
                 .tls_serialize(&mut wire)
                 .map_err(|_| Status::aborted("failed to serialize extension type"))?;
-            VLBytes::new(ext.extension_data.clone())
+            VLByteVec::new(ext.extension_data.clone())
                 .tls_serialize(&mut wire)
                 .map_err(|_| Status::aborted("failed to serialize extension data"))?;
             Extension::tls_deserialize(&mut wire.as_slice())

@@ -1,7 +1,7 @@
 //! Components from the extensions draft.
 
 use serde::{Deserialize, Serialize};
-use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 /// A ComponentId that uniquely identifies a component within the scope of an application.
 pub type ComponentId = u16;
@@ -23,7 +23,7 @@ pub type ComponentId = u16;
 )]
 pub struct ComponentData {
     component_id: ComponentId,
-    data: VLBytes,
+    data: VLByteVec,
 }
 
 impl ComponentData {
@@ -33,7 +33,7 @@ impl ComponentData {
     }
 
     /// Return the data as a byte slice.
-    pub fn into_data(self) -> VLBytes {
+    pub fn into_data(self) -> VLByteVec {
         self.data
     }
 
@@ -43,12 +43,12 @@ impl ComponentData {
     }
 
     /// Consumes the struct and returns its component parts.
-    pub fn into_parts(self) -> (ComponentId, VLBytes) {
+    pub fn into_parts(self) -> (ComponentId, VLByteVec) {
         (self.component_id, self.data)
     }
 
     /// Create a new ComponentData from parts.
-    pub fn from_parts(component_id: ComponentId, data: VLBytes) -> Self {
+    pub fn from_parts(component_id: ComponentId, data: VLByteVec) -> Self {
         Self { component_id, data }
     }
 }
@@ -224,9 +224,9 @@ impl ComponentsList {
 #[derive(Debug, TlsSerialize, TlsSize)]
 pub(crate) struct ComponentOperationLabel {
     /// "MLS Component"
-    base_label: VLBytes,
+    base_label: VLByteVec,
     component_id: ComponentId,
-    label: VLBytes,
+    label: VLByteVec,
 }
 
 const COMPONENT_OPERATION_BASE_LABEL: &[u8] = b"MLS Component";

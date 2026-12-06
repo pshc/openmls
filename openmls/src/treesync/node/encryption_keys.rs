@@ -7,7 +7,7 @@ use openmls_traits::{
     types::{Ciphersuite, HpkeCiphertext, HpkeKeyPair},
 };
 use serde::{Deserialize, Serialize};
-use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec};
 
 use crate::{
     ciphersuite::{hpke, HpkePrivateKey, HpkePublicKey, Secret},
@@ -305,7 +305,7 @@ impl From<(HpkePublicKey, HpkePrivateKey)> for EncryptionKeyPair {
 
 impl From<HpkeKeyPair> for EncryptionKeyPair {
     fn from(hpke_keypair: HpkeKeyPair) -> Self {
-        let public_bytes: VLBytes = hpke_keypair.public.into();
+        let public_bytes: VLByteVec = hpke_keypair.public.into();
         let private_bytes = hpke_keypair.private;
         Self {
             public_key: public_bytes.into(),

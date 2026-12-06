@@ -1,6 +1,6 @@
 use std::{collections::hash_set::HashSet, io::Read, marker::PhantomData};
 
-use tls_codec::{Deserialize, Size, VLBytes};
+use tls_codec::{Deserialize, Size, VLByteVec};
 
 use crate::{
     extensions::{
@@ -79,7 +79,7 @@ impl<T: ExtensionValidator<Error: ToString>> Deserialize for ExtensionIn<T> {
     {
         // Read the extension type and extension data.
         let extension_type = ExtensionType::tls_deserialize(bytes)?;
-        let extension_data = VLBytes::tls_deserialize(bytes)?;
+        let extension_data = VLByteVec::tls_deserialize(bytes)?;
 
         // Ensure the extension type is valid in this context
         T::validate_extension_type(extension_type)

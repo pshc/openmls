@@ -61,7 +61,7 @@ pub(crate) mod tests_and_kats;
     TlsSize,
 )]
 pub struct GroupId {
-    value: VLBytes,
+    value: VLByteVec,
 }
 
 impl GroupId {

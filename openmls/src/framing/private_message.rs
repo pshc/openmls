@@ -70,9 +70,9 @@ pub struct PrivateMessage {
     pub(crate) group_id: GroupId,
     pub(crate) epoch: GroupEpoch,
     pub(crate) content_type: ContentType,
-    pub(crate) authenticated_data: VLBytes,
-    pub(crate) encrypted_sender_data: VLBytes,
-    pub(crate) ciphertext: VLBytes,
+    pub(crate) authenticated_data: VLByteVec,
+    pub(crate) encrypted_sender_data: VLByteVec,
+    pub(crate) ciphertext: VLByteVec,
 }
 
 pub(crate) struct MlsMessageHeader {
@@ -102,9 +102,9 @@ impl PrivateMessage {
         group_id: GroupId,
         epoch: GroupEpoch,
         content_type: ContentType,
-        authenticated_data: VLBytes,
-        encrypted_sender_data: VLBytes,
-        ciphertext: VLBytes,
+        authenticated_data: VLByteVec,
+        encrypted_sender_data: VLByteVec,
+        ciphertext: VLByteVec,
     ) -> Self {
         Self {
             group_id,

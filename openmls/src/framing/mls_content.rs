@@ -17,7 +17,7 @@ use super::{
 };
 
 use serde::{Deserialize, Serialize};
-use tls_codec::{Serialize as TlsSerializeTrait, Size, TlsSerialize, TlsSize, VLBytes};
+use tls_codec::{Serialize as TlsSerializeTrait, Size, TlsSerialize, TlsSize, VLByteVec};
 
 /// ```c
 /// // draft-ietf-mls-protocol-17
@@ -35,7 +35,7 @@ pub(crate) struct FramedContent {
     pub(super) group_id: GroupId,
     pub(super) epoch: GroupEpoch,
     pub(super) sender: Sender,
-    pub(super) authenticated_data: VLBytes,
+    pub(super) authenticated_data: VLByteVec,
 
     pub(super) body: FramedContentBody,
 }
@@ -65,7 +65,7 @@ impl From<AuthenticatedContent> for FramedContent {
 #[repr(u8)]
 pub(crate) enum FramedContentBody {
     #[tls_codec(discriminant = 1)]
-    Application(VLBytes),
+    Application(VLByteVec),
     #[tls_codec(discriminant = 2)]
     Proposal(Proposal),
     #[tls_codec(discriminant = 3)]
@@ -172,7 +172,7 @@ impl FramedContentTbs {
         group_id: GroupId,
         epoch: impl Into<GroupEpoch>,
         sender: Sender,
-        authenticated_data: VLBytes,
+        authenticated_data: VLByteVec,
         body: FramedContentBody,
     ) -> Self {
         let content = FramedContent {

@@ -13,7 +13,7 @@ use openmls::prelude::*;
 /// bytes of extension data.
 fn unknown_extension(data_len: usize) -> Vec<u8> {
     let mut out = 0x0A0Au16.to_be_bytes().to_vec();
-    let data = VLBytes::from(vec![0u8; data_len]);
+    let data = VLByteVec::from(vec![0u8; data_len]);
     out.extend_from_slice(
         &data
             .tls_serialize_detached()

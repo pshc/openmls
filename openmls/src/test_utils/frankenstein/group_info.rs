@@ -21,7 +21,7 @@ use super::extensions::FrankenExtension;
 )]
 pub struct FrankenGroupInfo {
     pub payload: FrankenGroupInfoTbs,
-    pub signature: VLBytes,
+    pub signature: VLByteVec,
 }
 
 impl FrankenGroupInfo {
@@ -79,7 +79,7 @@ impl Signable for FrankenGroupInfoTbs {
 pub struct FrankenGroupInfoTbs {
     pub group_context: FrankenGroupContext,
     pub extensions: Vec<FrankenExtension>,
-    pub confirmation_tag: VLBytes,
+    pub confirmation_tag: VLByteVec,
     pub signer: u32,
 }
 
@@ -89,10 +89,10 @@ pub struct FrankenGroupInfoTbs {
 pub struct FrankenGroupContext {
     pub protocol_version: u16,
     pub ciphersuite: u16,
-    pub group_id: VLBytes,
+    pub group_id: VLByteVec,
     pub epoch: u64,
-    pub tree_hash: VLBytes,
-    pub confirmed_transcript_hash: VLBytes,
+    pub tree_hash: VLByteVec,
+    pub confirmed_transcript_hash: VLByteVec,
     pub extensions: Vec<FrankenExtension>,
 }
 

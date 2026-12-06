@@ -57,7 +57,7 @@ pub enum FrankenExtension {
     ExternalPub(FrankenExternalPubExtension),
     ExternalSenders(FrankenExternalSendersExtension),
     LastResort,
-    Unknown(u16, VLBytes),
+    Unknown(u16, VLByteVec),
 }
 
 impl FrankenExtension {
@@ -85,7 +85,7 @@ impl From<Extension> for FrankenExtension {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenApplicationIdExtension {
-    pub key_id: VLBytes,
+    pub key_id: VLByteVec,
 }
 
 #[derive(
@@ -125,8 +125,8 @@ impl From<NodeIn> for FrankenNode {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenParentNode {
-    pub encryption_key: VLBytes,
-    pub parent_hash: VLBytes,
+    pub encryption_key: VLByteVec,
+    pub parent_hash: VLByteVec,
     pub unmerged_leaves: Vec<u32>,
 }
 
@@ -157,7 +157,7 @@ impl From<RequiredCapabilitiesExtension> for FrankenRequiredCapabilitiesExtensio
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenExternalPubExtension {
-    external_pub: VLBytes,
+    external_pub: VLByteVec,
 }
 
 #[derive(
@@ -171,6 +171,6 @@ pub struct FrankenExternalSendersExtension {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenExternalSender {
-    pub signature_key: VLBytes,
+    pub signature_key: VLByteVec,
     pub credential: FrankenCredential,
 }

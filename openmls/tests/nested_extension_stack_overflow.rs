@@ -82,21 +82,21 @@ use tls_codec::{Deserialize, Serialize};
 /// leaf_node_source, extensions. We fill everything before `extensions` with the
 /// smallest well-formed values.
 const LEAF_PREFIX: &[u8] = &[
-    0x00, // encryption_key: empty VLBytes
-    0x00, // signature_key: empty VLBytes
-    0x00, 0x01, 0x00, // credential: type = Basic (u16 = 1), empty content VLBytes
+    0x00, // encryption_key: empty VLByteVec
+    0x00, // signature_key: empty VLByteVec
+    0x00, 0x01, 0x00, // credential: type = Basic (u16 = 1), empty content VLByteVec
     0x00, 0x00, 0x00, 0x00, 0x00, // capabilities: five empty vectors
     0x02, // leaf_node_source = Update (no trailing data in the LeafNode wire format)
 ];
 
-/// The `signature` field that trails a `LeafNodeIn` (empty VLBytes).
+/// The `signature` field that trails a `LeafNodeIn` (empty VLByteVec).
 const LEAF_SIGNATURE: u8 = 0x00;
 
 /// `ExtensionType::RatchetTree` encoded as a big-endian `u16`.
 const EXTENSION_TYPE_RATCHET_TREE: [u8; 2] = [0x00, 0x02];
 
 /// TLS "variable-length" length prefix (QUIC-style varint), matching the
-/// encoding tls_codec uses for `Vec<T>` and `VLBytes`.
+/// encoding tls_codec uses for `Vec<T>` and `VLByteVec`.
 fn var_len_prefix(len: usize) -> Vec<u8> {
     if len <= 0x3f {
         vec![len as u8]

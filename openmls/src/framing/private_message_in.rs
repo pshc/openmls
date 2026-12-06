@@ -40,9 +40,9 @@ pub struct PrivateMessageIn {
     group_id: GroupId,
     epoch: GroupEpoch,
     content_type: ContentType,
-    authenticated_data: VLBytes,
-    encrypted_sender_data: VLBytes,
-    ciphertext: VLBytes,
+    authenticated_data: VLByteVec,
+    encrypted_sender_data: VLByteVec,
+    ciphertext: VLByteVec,
 }
 
 /// Return value of [`PrivateMessageIn::to_verifiable_content`].

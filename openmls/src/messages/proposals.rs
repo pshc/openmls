@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use tls_codec::{
     Deserialize as TlsDeserializeTrait, DeserializeBytes, Error, Serialize as TlsSerializeTrait,
-    Size, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLBytes,
+    Size, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize, VLByteVec,
 };
 
 use crate::{
@@ -639,7 +639,7 @@ impl ReInitProposal {
     TlsSize,
 )]
 pub struct ExternalInitProposal {
-    kem_output: VLBytes,
+    kem_output: VLByteVec,
 }
 
 impl ExternalInitProposal {
@@ -693,7 +693,7 @@ pub struct AppEphemeralProposal {
     /// The unique [`ComponentId`] associated with the proposal.
     component_id: ComponentId,
     /// Application data.
-    data: VLBytes,
+    data: VLByteVec,
 }
 
 #[cfg(feature = "extensions-draft")]

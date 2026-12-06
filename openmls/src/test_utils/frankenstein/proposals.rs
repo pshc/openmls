@@ -155,7 +155,7 @@ pub struct FrankenPreSharedKeyProposal {
 )]
 pub struct FrankenPreSharedKeyId {
     pub psk: FrankenPsk,
-    pub psk_nonce: VLBytes,
+    pub psk_nonce: VLByteVec,
 }
 
 impl From<PreSharedKeyId> for FrankenPreSharedKeyId {
@@ -194,7 +194,7 @@ pub enum FrankenPsk {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenExternalPsk {
-    pub psk_id: VLBytes,
+    pub psk_id: VLByteVec,
 }
 
 #[derive(
@@ -202,7 +202,7 @@ pub struct FrankenExternalPsk {
 )]
 pub struct FrankenResumptionPsk {
     pub usage: FrankenResumptionPskUsage,
-    pub psk_group_id: VLBytes,
+    pub psk_group_id: VLByteVec,
     pub psk_epoch: u64,
 }
 
@@ -220,7 +220,7 @@ pub enum FrankenResumptionPskUsage {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenReInitProposal {
-    pub group_id: VLBytes,
+    pub group_id: VLByteVec,
     pub version: u16,
     pub ciphersuite: u16,
     pub extensions: Vec<FrankenExtension>,
@@ -230,14 +230,14 @@ pub struct FrankenReInitProposal {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenExternalInitProposal {
-    pub kem_output: VLBytes,
+    pub kem_output: VLByteVec,
 }
 
 #[derive(
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenMessageRange {
-    pub sender: VLBytes,
+    pub sender: VLByteVec,
     pub first_generation: u32,
     pub last_generation: u32,
 }
@@ -248,7 +248,7 @@ pub struct FrankenMessageRange {
 )]
 pub struct FrankenAppEphemeralProposal {
     pub component_id: u16,
-    pub data: VLBytes,
+    pub data: VLByteVec,
 }
 
 #[derive(
@@ -256,5 +256,5 @@ pub struct FrankenAppEphemeralProposal {
 )]
 pub struct FrankenCustomProposal {
     pub proposal_type: u16,
-    pub payload: VLBytes,
+    pub payload: VLByteVec,
 }

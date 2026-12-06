@@ -3,7 +3,7 @@ use crate::test_utils::single_group_test_framework::*;
 
 use crate::prelude::{KeyPackageIn, KeyPackageVerifyError, ProtocolVersion};
 
-use tls_codec::VLBytes;
+use tls_codec::VLByteVec;
 
 macro_rules! test_valn0108 {
     ($franken_key_package:expr, $crypto:expr, $should_succeed:expr) => {
@@ -72,6 +72,6 @@ fn valn0108() {
     // Incorrect case with variant `Commit`
     let updated_key_package = franken_key_package
         .clone()
-        .with_leaf_node_source(FrankenLeafNodeSource::Commit(VLBytes::new(vec![1; 32])));
+        .with_leaf_node_source(FrankenLeafNodeSource::Commit(VLByteVec::new(vec![1; 32])));
     test_valn0108!(updated_key_package, alice_party.provider.crypto(), false);
 }

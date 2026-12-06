@@ -7,7 +7,7 @@ use crate::credentials::Credential;
 )]
 pub struct FrankenCredential {
     credential_type: u16,
-    serialized_credential_content: VLBytes,
+    serialized_credential_content: VLByteVec,
 }
 
 impl From<Credential> for FrankenCredential {

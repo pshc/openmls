@@ -54,7 +54,7 @@ pub enum FrankenMlsMessageBody {
 pub struct FrankenPublicMessage {
     pub content: FrankenFramedContent,
     pub auth: FrankenFramedContentAuthData,
-    pub membership_tag: Option<VLBytes>,
+    pub membership_tag: Option<VLByteVec>,
 }
 
 impl tls_codec::Size for FrankenPublicMessage {
@@ -81,7 +81,7 @@ impl Deserialize for FrankenPublicMessage {
         };
 
         let membership_tag = if matches!(content.sender, FrankenSender::Member(_)) {
-            Some(VLBytes::tls_deserialize(bytes)?)
+            Some(VLByteVec::tls_deserialize(bytes)?)
         } else {
             None
         };
@@ -108,7 +108,7 @@ impl DeserializeBytes for FrankenPublicMessage {
         }?;
         let (membership_tag, bytes) = match content.sender {
             FrankenSender::Member(_) => {
-                let (tag, bytes) = VLBytes::tls_deserialize_bytes(bytes)?;
+                let (tag, bytes) = VLByteVec::tls_deserialize_bytes(bytes)?;
                 (Some(tag), bytes)
             }
             _ => (None, bytes),
@@ -155,7 +155,7 @@ impl FrankenPublicMessage {
         content: FrankenFramedContent,
         group_context: Option<&FrankenGroupContext>,
         membership_key: Option<&[u8]>,
-        confirmation_tag: Option<VLBytes>,
+        confirmation_tag: Option<VLByteVec>,
     ) -> Self {
         let version = 1; // MLS 1.0
         let wire_format = 1; // PublicMessage
@@ -197,10 +197,10 @@ impl FrankenPublicMessage {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenFramedContent {
-    pub group_id: VLBytes,
+    pub group_id: VLByteVec,
     pub epoch: u64,
     pub sender: FrankenSender,
-    pub authenticated_data: VLBytes,
+    pub authenticated_data: VLByteVec,
     pub body: FrankenFramedContentBody,
 }
 
@@ -222,7 +222,7 @@ pub enum FrankenSender {
 #[repr(u8)]
 pub enum FrankenFramedContentBody {
     #[tls_codec(discriminant = 1)]
-    Application(VLBytes),
+    Application(VLByteVec),
     #[tls_codec(discriminant = 2)]
     Proposal(FrankenProposal),
     #[tls_codec(discriminant = 3)]
@@ -233,12 +233,12 @@ pub enum FrankenFramedContentBody {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenPrivateMessage {
-    pub group_id: VLBytes,
-    pub epoch: VLBytes,
+    pub group_id: VLByteVec,
+    pub epoch: VLByteVec,
     pub content_type: FrankenContentType,
-    pub authenticated_data: VLBytes,
-    pub encrypted_sender_data: VLBytes,
-    pub ciphertext: VLBytes,
+    pub authenticated_data: VLByteVec,
+    pub encrypted_sender_data: VLByteVec,
+    pub ciphertext: VLByteVec,
 }
 
 #[derive(
@@ -247,21 +247,21 @@ pub struct FrankenPrivateMessage {
 pub struct FrankenWelcome {
     pub cipher_suite: u16,
     pub secrets: Vec<FrankenEncryptedGroupSecrets>,
-    pub encrypted_group_info: VLBytes,
+    pub encrypted_group_info: VLByteVec,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FrankenFramedContentAuthData {
-    pub signature: VLBytes,
-    pub confirmation_tag: Option<VLBytes>,
+    pub signature: VLByteVec,
+    pub confirmation_tag: Option<VLByteVec>,
 }
 
 impl FrankenFramedContentAuthData {
     pub fn tls_deserialize_with_tag<R: std::io::Read>(
         bytes: &mut R,
     ) -> Result<Self, tls_codec::Error> {
-        let signature = VLBytes::tls_deserialize(bytes)?;
-        let confirmation_tag = VLBytes::tls_deserialize(bytes)?;
+        let signature = VLByteVec::tls_deserialize(bytes)?;
+        let confirmation_tag = VLByteVec::tls_deserialize(bytes)?;
 
         Ok(Self {
             signature,
@@ -270,8 +270,8 @@ impl FrankenFramedContentAuthData {
     }
 
     pub fn tls_deserialize_bytes_with_tag(bytes: &[u8]) -> Result<(Self, &[u8]), tls_codec::Error> {
-        let (signature, bytes) = VLBytes::tls_deserialize_bytes(bytes)?;
-        let (confirmation_tag, bytes) = VLBytes::tls_deserialize_bytes(bytes)?;
+        let (signature, bytes) = VLByteVec::tls_deserialize_bytes(bytes)?;
+        let (confirmation_tag, bytes) = VLByteVec::tls_deserialize_bytes(bytes)?;
 
         Ok((
             Self {
@@ -285,7 +285,7 @@ impl FrankenFramedContentAuthData {
     pub fn tls_deserialize_without_tag<R: std::io::Read>(
         bytes: &mut R,
     ) -> Result<Self, tls_codec::Error> {
-        let signature = VLBytes::tls_deserialize(bytes)?;
+        let signature = VLByteVec::tls_deserialize(bytes)?;
 
         Ok(Self {
             signature,
@@ -296,7 +296,7 @@ impl FrankenFramedContentAuthData {
     pub fn tls_deserialize_bytes_without_tag(
         bytes: &[u8],
     ) -> Result<(Self, &[u8]), tls_codec::Error> {
-        let (signature, bytes) = VLBytes::tls_deserialize_bytes(bytes)?;
+        let (signature, bytes) = VLByteVec::tls_deserialize_bytes(bytes)?;
 
         Ok((
             Self {
@@ -336,7 +336,7 @@ impl FrankenFramedContentAuthData {
         wire_format: u16,
         content: &FrankenFramedContent,
         group_context: Option<&FrankenGroupContext>,
-        confirmation_tag: Option<VLBytes>,
+        confirmation_tag: Option<VLByteVec>,
     ) -> Self {
         let content_tbs = FrankenFramedContentTbs {
             version,
@@ -415,11 +415,11 @@ pub struct FrankenGroupSecrets {
     pub psks: Vec<FrankenPreSharedKeyId>,
 }
 
-pub type FrankenPathSecret = VLBytes;
-pub type FrankenJoinerSecret = VLBytes;
+pub type FrankenPathSecret = VLByteVec;
+pub type FrankenJoinerSecret = VLByteVec;
 
 impl From<FrankenPathSecret> for PathSecret {
-    fn from(value: VLBytes) -> Self {
+    fn from(value: VLByteVec) -> Self {
         Self::tls_deserialize(&mut value.tls_serialize_detached().unwrap().as_slice()).unwrap()
     }
 }
@@ -428,7 +428,7 @@ impl From<FrankenPathSecret> for PathSecret {
     Debug, Clone, PartialEq, Eq, TlsSerialize, TlsDeserialize, TlsDeserializeBytes, TlsSize,
 )]
 pub struct FrankenEncryptedGroupSecrets {
-    pub new_member: VLBytes,
+    pub new_member: VLByteVec,
     pub encrypted_group_secrets: FrankenHpkeCiphertext,
 }
 
@@ -496,8 +496,8 @@ impl From<FrankenWelcome> for Welcome {
     }
 }
 
-impl From<VLBytes> for JoinerSecret {
-    fn from(fln: VLBytes) -> Self {
+impl From<VLByteVec> for JoinerSecret {
+    fn from(fln: VLByteVec) -> Self {
         JoinerSecret::tls_deserialize(&mut fln.tls_serialize_detached().unwrap().as_slice())
             .unwrap()
     }

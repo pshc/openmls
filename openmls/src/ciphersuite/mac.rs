@@ -7,7 +7,7 @@ use super::*;
     Debug, Clone, Serialize, Deserialize, TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize,
 )]
 pub(crate) struct Mac {
-    pub(crate) mac_value: VLBytes,
+    pub(crate) mac_value: VLByteVec,
 }
 
 impl PartialEq for Mac {
