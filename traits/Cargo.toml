@@ -26,5 +26,6 @@ targeted-messages-draft = []
 
 [dependencies]
 serde = { workspace = true, features = ["derive"] }
+serde_bytes = "0.11.17"
 tls_codec = { workspace = true }
 maybe-async = { workspace = true }

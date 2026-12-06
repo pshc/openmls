@@ -2404,6 +2404,7 @@ version = "0.7.0-rc.1"
 dependencies = [
  "maybe-async",
  "serde",
+ "serde_bytes",
  "tls_codec",
 ]
 

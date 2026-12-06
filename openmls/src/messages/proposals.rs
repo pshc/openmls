@@ -950,6 +950,7 @@ pub use app_data_update::*;
 )]
 pub struct CustomProposal {
     proposal_type: u16,
+    #[serde(with = "serde_bytes")]
     payload: Vec<u8>,
 }
 

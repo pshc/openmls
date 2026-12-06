@@ -433,6 +433,7 @@ impl fmt::Display for RatchetTree {
 #[cfg_attr(any(test, feature = "test-utils"), derive(PartialEq, Clone))]
 pub struct TreeSync {
     tree: MlsBinaryTree<TreeSyncLeafNode, TreeSyncParentNode>,
+    #[serde(with = "serde_bytes")]
     tree_hash: Vec<u8>,
 }
 

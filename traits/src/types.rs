@@ -342,6 +342,7 @@ impl std::ops::Deref for HpkePrivateKey {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct HpkeKeyPair {
     pub private: HpkePrivateKey,
+    #[serde(with = "serde_bytes")]
     pub public: Vec<u8>,
 }
 

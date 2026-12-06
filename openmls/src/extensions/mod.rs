@@ -390,7 +390,7 @@ pub enum Extension {
 #[derive(
     PartialEq, Eq, Clone, Debug, Serialize, Deserialize, TlsSize, TlsSerialize, TlsDeserialize,
 )]
-pub struct UnknownExtension(pub Vec<u8>);
+pub struct UnknownExtension(#[serde(with = "serde_bytes")] pub Vec<u8>);
 
 /// A Extension for Object of type T
 ///

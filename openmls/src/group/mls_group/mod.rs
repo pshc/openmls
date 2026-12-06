@@ -127,8 +127,10 @@ pub struct Member {
     /// The member's credential.
     pub credential: Credential,
     /// The member's public HPHKE encryption key.
+    #[serde(with = "serde_bytes")]
     pub encryption_key: Vec<u8>,
     /// The member's public signature key.
+    #[serde(with = "serde_bytes")]
     pub signature_key: Vec<u8>,
 }
 

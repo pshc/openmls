@@ -87,7 +87,7 @@ pub struct PublicGroup {
 
 /// This is a wrapper type, because we can't implement the storage traits on `Vec<u8>`.
 #[derive(Debug, Serialize, Deserialize)]
-pub struct InterimTranscriptHash(pub Vec<u8>);
+pub struct InterimTranscriptHash(#[serde(with = "serde_bytes")] pub Vec<u8>);
 
 impl PublicGroup {
     /// Create a new PublicGroup from a [`TreeSync`] instance and a

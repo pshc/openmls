@@ -148,6 +148,7 @@ pub(crate) struct FramedContentTbs {
     pub(super) version: ProtocolVersion,
     pub(super) wire_format: WireFormat,
     pub(super) content: FramedContent,
+    #[serde(with = "serde_bytes")]
     pub(super) serialized_context: Option<Vec<u8>>,
 }
 
